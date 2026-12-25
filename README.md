@@ -6,15 +6,15 @@
 
   <p>
     <a href="https://github.com/sorooshmaddah/zirek-desktop/releases/latest/download/Zirek_0.1.0_x64-setup.exe">
-      <strong>⬇️ داگرتن بۆ ویندۆز · Download for Windows (x64 · 5.16 MB)</strong>
+      <strong>⬇️ داگرتن بۆ ویندۆز · Windows (x64 · 5.16 MB)</strong>
+    </a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/sorooshmaddah/zirek-desktop/releases/download/v0.1.0-mac-beta/Zirek_0.1.0_universal.dmg">
+      <strong>🍎 داگرتن بۆ ماک · macOS Beta (Universal · 13.42 MB)</strong>
     </a>
     &nbsp;·&nbsp;
     <a href="https://sorooshmaddah.github.io/zirek-desktop/">
       🌐 پەڕەی داگرتن · Download Page
-    </a>
-    &nbsp;·&nbsp;
-    <a href="https://github.com/sorooshmaddah/zirek-desktop/releases/latest">
-      📦 هەموو وەشانەکان · Releases
     </a>
   </p>
 </div>
@@ -40,15 +40,30 @@
 2. ئەگەر ویندۆز پەیامی **SmartScreen** (*Windows protected your PC*) پیشان بدات، کرتە لە **More info** و پاشان **Run anyway** بکە.
 3. لە پەنجەرەی دەستپێکدا کلیلی خۆڕایی `Google AI Studio` دابنێ و دەست بکە بە نووسین.
 
+### ڕێنمایی دامەزراندن بۆ macOS (وەشانی تاقیکاری · Apple Silicon + Intel)
+1. فایلی [`Zirek_0.1.0_universal.dmg`](https://github.com/sorooshmaddah/zirek-desktop/releases/download/v0.1.0-mac-beta/Zirek_0.1.0_universal.dmg) دابگرە و **Zirek** ڕابکێشە ناو فۆڵدەری **Applications**.
+2. پێش یەکەم کردنەوە ئەم دێڕە لە **Terminal** جێبەجێ بکە (تەنیا یەک جار بۆ وەشانی بێتا):
+   ```bash
+   xattr -cr /Applications/Zirek.app
+   ```
+3. لە **System Settings ← Privacy & Security** مۆڵەتی **Microphone** و **Accessibility** بۆ زیرەک چالاک بکە. کورتبڕی بنەڕەتی لەسەر ماک: `Ctrl + Option + Z` و `Ctrl + Option + K`.
+
 ### پشکنینی دروستیی فایل (`SHA-256`)
-پێش کردنەوەی فایلەکە دەتوانیت هاشەکەی لە PowerShell بپشکنیت:
+پێش کردنەوەی فایلەکە دەتوانیت هاشەکەی بپشکنیت:
 
 ```powershell
+# Windows (PowerShell)
 Get-FileHash .\Zirek_0.1.0_x64-setup.exe -Algorithm SHA256
+```
+
+```bash
+# macOS (Terminal)
+shasum -a 256 Zirek_0.1.0_universal.dmg
 ```
 
 ```text
 E4451AD8762C5070AB2C3A395F0F931FECD09018DCF4915698D98E773C58F3C8  Zirek_0.1.0_x64-setup.exe
+78883090be22b01ba57fcb40c41dda1a5499d6657d983a78e7393f7c2349b510  Zirek_0.1.0_universal.dmg
 ```
 
 ---
@@ -60,7 +75,7 @@ E4451AD8762C5070AB2C3A395F0F931FECD09018DCF4915698D98E773C58F3C8  Zirek_0.1.0_x6
 - **System Requirements:** Windows 10 (1809+) or Windows 11 (64-bit), microphone or Bluetooth headset, and a personal Google AI Studio API key (18+).
 - **Zero External Dependencies:** Ships as a self-contained `5.16 MB` user-level installer (`WebView2` bootstraps automatically if missing).
 - **Local Security:** API keys are stored in Windows Credential Manager; history is encrypted locally with SQLCipher; password fields and terminal newlines are protected automatically.
-- **macOS Support:** Planned for a future release.
+- **macOS Support (Beta):** Universal `.dmg` (`Apple Silicon M1–M4 + Intel`, macOS 12.0+) available on the [macOS Beta Release](https://github.com/sorooshmaddah/zirek-desktop/releases/tag/v0.1.0-mac-beta).
 - **Feedback & Bug Reports:** Please open an issue in the [Issues](https://github.com/sorooshmaddah/zirek-desktop/issues) tab.
 
 ---

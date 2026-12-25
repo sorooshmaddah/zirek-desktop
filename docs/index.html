@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ckb" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="داگرتنی بەرنامەی زیرەک بۆ ویندۆز: نووسینی کوردیی سۆرانی بە دەنگ و چاککردنی ڕێنووس لە هەموو بەرنامەکاندا."
+    />
+    <title>زیرەک · داگرتن بۆ ویندۆز</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./download.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top" aria-label="زیرەک">
+          <img src="./icon.png" alt="" width="28" height="28" class="brand-icon" />
+          <span class="brand-name">زیرەک</span>
+          <span class="version-tag font-mono-ltr"><bdi dir="ltr">v0.1.0</bdi></span>
+        </a>
+
+        <nav class="topnav" aria-label="بەستەرەکانی سەرەوە">
+          <a href="#setup">ڕێنمایی دامەزراندن</a>
+          <a href="#security">تایبەتمەندی</a>
+          <a href="#verify">پشکنینی فایل</a>
+          <button
+            id="theme-toggle"
+            type="button"
+            class="btn-ghost"
+            aria-label="گۆڕینی ڕووکار"
+          >
+            ڕوون
+          </button>
+          <a class="btn-primary btn-sm" href="#download">داگرتن</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO: Asymmetric Split (Copy + Download CTA on inline-start, Interactive Real Popup Preview on inline-end) -->
+      <section class="hero container" id="download" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>کوردیی سۆرانی (تاقیکاری) · <bdi dir="ltr">Windows 10 / 11</bdi></span>
+          </div>
+
+          <h1 id="hero-title">نووسینی کوردی بە دەنگ لە هەموو بەرنامەکانی ویندۆزدا</h1>
+
+          <p class="hero-lead">
+            بە داگرتنی کورتبڕی <kbd class="kbd" dir="ltr">Ctrl + Shift + ;</kbd> قسە بکە و دەقی
+            کوردی بە ڕێنووسی دروست بخەرە ناو وۆرد، وێبگەڕ، یان هەر خانەیەکی نووسین. کلیلی تایبەتی
+            خۆت بەکاردەهێنێت و دەقەکانت لەسەر کۆمپیوتەرەکەت بە کۆدکراوی دەمێننەوە.
+          </p>
+
+          <div class="download-actions">
+            <a
+              id="primary-download"
+              class="btn-primary btn-lg"
+              href="https://github.com/sorooshmaddah/zirek-desktop/releases/latest/download/Zirek_0.1.0_x64-setup.exe"
+              download="Zirek_0.1.0_x64-setup.exe"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>داگرتن بۆ ویندۆز (<bdi dir="ltr">x64 .exe</bdi>)</span>
+            </a>
+
+            <a class="btn-secondary btn-lg" href="#setup">
+              <span>ڕێنمایی دامەزراندن</span>
+            </a>
+          </div>
+
+          <p id="platform-note" class="meta-note">
+            دامەزرێنەری سووکی <bdi dir="ltr">Windows 10 / 11 (64-bit · 5.16 MB)</bdi> · بێ پێویستی بە
+            مۆڵەتی بەڕێوەبەر · <bdi dir="ltr">WebView2</bdi> بە خۆکاری دادەمەزرێت
+          </p>
+        </div>
+
+        <!-- Product Moment: Live Interactive Zirak FloatingPopup Preview -->
+        <div class="hero-visual" aria-label="پێشبینیی پەنجەرەی دەنگی زیرەک">
+          <div class="preview-controls">
+            <span class="preview-label">پێشبینیی ڕاستەقینەی پەنجەرەی دەنگ</span>
+            <div class="segmented" role="radiogroup" aria-label="شێوازی پەنجەرە">
+              <button type="button" role="radio" aria-checked="true" data-preview-style="slate">
+                تاریک
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-preview-style="paper">
+                کاغەزی
+              </button>
+            </div>
+          </div>
+
+          <div id="popup-preview" class="popup-shell" data-popup-style="slate">
+            <div class="popup-head">
+              <div class="popup-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>ئامادەیە</span>
+              </div>
+              <span class="font-mono-ltr popup-clock" dir="ltr">00:14</span>
+            </div>
+
+            <div class="popup-well">
+              <div class="popup-well-top">
+                <div class="popup-tabs" role="tablist" aria-label="دەقی چاککراو یان خاو">
+                  <button type="button" role="tab" aria-selected="true" data-preview-mode="corrected">
+                    چاککراو
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-preview-mode="raw">
+                    دەقی خاو
+                  </button>
+                </div>
+                <span id="preview-diff-count" class="popup-meta">
+                  <bdi dir="ltr">4</bdi> چاکسازی
+                </span>
+              </div>
+
+              <p id="preview-text-corrected" class="popup-text">
+                سبەی کاتژمێر <bdi dir="ltr">10</bdi> لە <span class="diff-ins">هەولێر</span> کۆبوونەوەی تیمی
+                ناوخۆمان <span class="diff-ins">هەیە</span> بۆ پێداچوونەوەی
+                <span class="diff-ins">ڕاپۆرتی</span> <span class="diff-ins">کوردی.</span>
+              </p>
+              <p id="preview-text-raw" class="popup-text" hidden>
+                سبەی کاتژمێر <bdi dir="ltr">10</bdi> لە ھەولێر کۆبوونەوەی تیمی ناوخۆمان هەیه بۆ
+                پێداچوونەوەی راپۆرتی كوردی
+              </p>
+
+              <span id="preview-rules" class="popup-rules">
+                هێی کەوانەیی (ھ) ← هێی دووچاو (ه) · هێی دووچاو (ه) ← بزوێنی ئە (ە) · کافی عەرەبی (ك) ← کافی کوردی (ک)
+              </span>
+            </div>
+
+            <div class="popup-foot">
+              <div class="popup-foot-group">
+                <span class="popup-btn-primary">
+                  <span>دانان</span>
+                  <kbd class="popup-kbd" dir="ltr">Enter</kbd>
+                </span>
+                <span class="popup-btn-secondary">کۆپی</span>
+                <span class="popup-btn-secondary">گۆڕینی دەق</span>
+              </div>
+              <span class="popup-btn-ghost">
+                <span>داخستن</span>
+                <kbd class="popup-kbd" dir="ltr">Esc</kbd>
+              </span>
+            </div>
+          </div>
+
+          <div class="shortcut-strip">
+            <div class="shortcut-item">
+              <span>نووسین بە دەنگ</span>
+              <span class="kbd-group" dir="ltr">
+                <kbd class="kbd">Ctrl</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">;</kbd>
+              </span>
+            </div>
+            <div class="shortcut-item">
+              <span>چاککردنی ڕێنووسی دەقی دیاریکراو</span>
+              <span class="kbd-group" dir="ltr">
+                <kbd class="kbd">Ctrl</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">'</kbd>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-STEP SETUP -->
+      <section class="section container" id="setup" aria-labelledby="setup-title">
+        <div class="section-head">
+          <h2 id="setup-title">سێ هەنگاو بۆ دەستپێکردن</h2>
+          <p>دامەزراندن کەمتر لە خولەکێک دەبات و هیچ هەژمارێکی زیرەکی ناوێت.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="card">
+            <span class="step-num font-mono-ltr" dir="ltr">01</span>
+            <h3>فایلی دامەزرێنەر بکەرەوە</h3>
+            <p>
+              فایلی <bdi class="font-mono-ltr" dir="ltr">Zirek_0.1.0_x64-setup.exe</bdi> بکەرەوە.
+              ئەگەر ویندۆز پەیامی <bdi dir="ltr">SmartScreen</bdi> پیشان بدات، کرتە لە
+              <bdi dir="ltr">More info</bdi> و پاشان <bdi dir="ltr">Run anyway</bdi> بکە تا
+              دامەزراندن تەواو دەبێت.
+            </p>
+          </li>
+
+          <li class="card">
+            <span class="step-num font-mono-ltr" dir="ltr">02</span>
+            <h3>کلیلی خۆڕایی گووگڵ ببەستەرەوە</h3>
+            <p>
+              لە پەنجەرەی دەستپێکدا کلیلی <bdi dir="ltr">Google AI Studio</bdi> دابنێ. زیرەک
+              کلیلەکە ڕاستەوخۆ لە خەزێنەی سیستەمی ویندۆزدا دەپارێزێت و دەتوانیت بەستەری
+              پڕۆکسیی تایبەتی خۆشت زیاد بکەیت.
+            </p>
+          </li>
+
+          <li class="card">
+            <span class="step-num font-mono-ltr" dir="ltr">03</span>
+            <h3>لە هەر بەرنامەیەکدا بە دەنگ بنووسە</h3>
+            <p>
+              لەناو هەر خانەیەکی نووسیندا <kbd class="kbd" dir="ltr">Ctrl + Shift + ;</kbd> دابگرە،
+              قسە بکە و بە <kbd class="kbd" dir="ltr">Enter</kbd> دەقەکە دابنێ. دەقی خاوی سەرەتایی
+              هەمیشە بە یەک کرتە دەگەڕێتەوە.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- SECURITY & PRIVACY -->
+      <section class="section container" id="security" aria-labelledby="security-title">
+        <div class="section-head">
+          <h2 id="security-title">ئاسایش و پاراستنی تایبەتمەندی</h2>
+          <p>تۆمارەکانت لەسەر کۆمپیوتەرەکەت دەمێننەوە و هیچ سێرڤەرێکی ناوەندیی زیرەک دەقەکانت ناخوێنێتەوە.</p>
+        </div>
+
+        <div class="facts-grid">
+          <article class="card">
+            <h3>خەزێنەی کلیل و مێژووی کۆدکراو</h3>
+            <p>
+              کلیلی <bdi dir="ltr">API</bdi> لە <bdi dir="ltr">Windows Credential Manager</bdi>
+              هەڵدەگیرێت و مێژووی نووسینەکان بە <bdi dir="ltr">SQLCipher</bdi> کۆد دەکرێن. هیچ
+              فایلێکی دەنگی دوای تەواوبوون پاشەکەوت ناکرێت.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>پاراستنی خانەی تێپەڕەوشە و تێرمیناڵ</h3>
+            <p>
+              زیرەک هەرگیز دەق ناخاتە ناو خانەی تێپەڕەوشە و لە تێرمیناڵەکاندا هێڵی نوێی
+              جێبەجێکار لادەبات تا هیچ فەرمانێک بە هەڵە کار نەکات.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>بەبێ کۆکردنەوەی داتا و تۆمارکردنی کیبۆرد</h3>
+            <p>
+              تەنیا دوو کورتبڕە هەڵبژێردراوەکەت لە سیستەمدا تۆمار دەکرێن؛ هیچ دوگمەیەکی تری
+              کیبۆردەکەت ناخوێندرێتەوە و تۆمار ناکرێت.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHECKSUM & REQUIREMENTS -->
+      <section class="section container" id="verify" aria-labelledby="verify-title">
+        <div class="card verify-card">
+          <div class="verify-top">
+            <div>
+              <h2 id="verify-title">پشکنینی دروستیی فایل (<bdi dir="ltr">SHA-256</bdi>) و مەرجەکان</h2>
+              <p class="meta-note">
+                پێش کردنەوەی فایلەکە دەتوانیت هاشەکەی لە <bdi dir="ltr">PowerShell</bdi> بپشکنیت.
+              </p>
+            </div>
+            <button id="copy-hash-cmd" type="button" class="btn-secondary btn-sm">
+              کۆپیکردنی فەرمان
+            </button>
+          </div>
+
+          <pre class="code-box" dir="ltr"><code id="hash-cmd">Get-FileHash .\Zirek_0.1.0_x64-setup.exe -Algorithm SHA256</code></pre>
+
+          <dl class="reqs-list">
+            <div class="req-row">
+              <dt><bdi dir="ltr">SHA-256 (x64-setup.exe)</bdi></dt>
+              <dd class="font-mono-ltr"><bdi dir="ltr">E4451AD8762C5070AB2C3A395F0F931FECD09018DCF4915698D98E773C58F3C8</bdi></dd>
+            </div>
+            <div class="req-row">
+              <dt>سیستەم</dt>
+              <dd><bdi dir="ltr">Windows 10 (1809+)</bdi> یان <bdi dir="ltr">Windows 11 (64-bit)</bdi></dd>
+            </div>
+            <div class="req-row">
+              <dt>قەبارەی دامەزرێنەر</dt>
+              <dd><bdi dir="ltr">5.16 MB</bdi></dd>
+            </div>
+            <div class="req-row">
+              <dt>پێداویستی</dt>
+              <dd>مایکرۆفۆن و کلیلی خۆڕایی <bdi dir="ltr">Google AI Studio</bdi> (تەمەن <bdi dir="ltr">18+</bdi>)</dd>
+            </div>
+            <div class="req-row">
+              <dt>وەشانی <bdi dir="ltr">macOS</bdi></dt>
+              <dd>لە وەشانی داهاتوودا زیاد دەکرێت</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <span>زیرەک · نووسینی کوردی بە دەنگ و ڕێنووس</span>
+      <span class="font-mono-ltr" dir="ltr">zirek.live · v0.1.0</span>
+    </footer>
+  </body>
+</html>

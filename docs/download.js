@@ -60,7 +60,7 @@
   const ua = navigator.userAgent || '';
   if (platformNote && /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua)) {
     platformNote.textContent =
-      'وەشانی تاقیکاریی macOS (Universal بۆ Apple Silicon و Intel · 13.42 MB) ئامادەیە؛ دوای دانان لە Applications لە Terminal فەرمانی xattr -cr /Applications/Zirek.app جێبەجێ بکە.';
+      'وەشانی تاقیکاریی macOS (Universal بۆ Apple Silicon و Intel · 13.43 MB) ئامادەیە؛ دوای دانان لە Applications لە Terminal فەرمانی xattr -cr /Applications/Zirek.app جێبەجێ بکە.';
   } else if (platformNote && !/Windows/i.test(ua)) {
     platformNote.textContent =
       'بۆ Windows 10 / 11 (64-bit) و macOS 12+ (تاقیکاریی Apple Silicon و Intel) بەردەستە.';

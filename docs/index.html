@@ -9,9 +9,9 @@
     />
     <meta
       name="description"
-      content="داگرتنی بەرنامەی زیرەک بۆ ویندۆز: نووسینی کوردیی سۆرانی بە دەنگ و چاککردنی ڕێنووس لە هەموو بەرنامەکاندا."
+      content="داگرتنی بەرنامەی زیرەک بۆ ویندۆز، مەک و لینۆکس: نووسینی کوردیی سۆرانی بە دەنگ، چاککردنی ڕێنووس و ئەندازیاری پرۆمپت."
     />
-    <title>زیرەک · داگرتن بۆ ویندۆز</title>
+    <title>زیرەک · داگرتن بۆ ویندۆز، مەک و لینۆکس</title>
     <link rel="icon" type="image/png" href="./icon.png" />
     <link rel="stylesheet" href="./styles.css" />
     <script defer src="./download.js"></script>
@@ -22,10 +22,11 @@
         <a class="brand" href="#top" aria-label="زیرەک">
           <img src="./icon.png" alt="" width="28" height="28" class="brand-icon" />
           <span class="brand-name">زیرەک</span>
-          <span class="version-tag font-mono-ltr"><bdi dir="ltr">v0.3.0</bdi></span>
+          <span class="version-tag font-mono-ltr"><bdi dir="ltr">v0.3.0 / v0.4.0 Linux</bdi></span>
         </a>
 
         <nav class="topnav" aria-label="بەستەرەکانی سەرەوە">
+          <a href="#linux">لینۆکس</a>
           <a href="#setup">ڕێنمایی دامەزراندن</a>
           <a href="#security">تایبەتمەندی</a>
           <a href="#verify">پشکنینی فایل</a>
@@ -43,20 +44,20 @@
     </header>
 
     <main id="top">
-      <!-- HERO: Asymmetric Split (Copy + Download CTA on inline-start, Interactive Real Popup Preview on inline-end) -->
+      <!-- HERO: Asymmetric Split -->
       <section class="hero container" id="download" aria-labelledby="hero-title">
         <div class="hero-copy">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>کوردیی سۆرانی (تاقیکاری) · <bdi dir="ltr">Windows &amp; macOS Beta</bdi></span>
+            <span>کوردیی سۆرانی (تاقیکاری) · <bdi dir="ltr">Windows · macOS · Linux</bdi></span>
           </div>
 
-          <h1 id="hero-title">نووسینی کوردی بە دەنگ لە هەموو بەرنامەکانی ویندۆزدا</h1>
+          <h1 id="hero-title">نووسینی کوردی بە دەنگ لە هەموو بەرنامەکانی کۆمپیوتەرەکەتدا</h1>
 
           <p class="hero-lead">
             بە داگرتنی کورتبڕی <kbd class="kbd" dir="ltr">Ctrl + Shift + ;</kbd> قسە بکە و دەقی
-            کوردی بە ڕێنووسی دروست بخەرە ناو وۆرد، وێبگەڕ، یان هەر خانەیەکی نووسین. کلیلی تایبەتی
-            خۆت بەکاردەهێنێت و دەقەکانت لەسەر کۆمپیوتەرەکەت بە کۆدکراوی دەمێننەوە.
+            کوردی بە ڕێنووسی دروست بخەرە ناو وۆرد، وێبگەڕ، یان هەر خانەیەکی نووسین — لەگەڵ
+            ستۆدیۆی ئەندازیاری پرۆمپت بۆ ١٥ مۆدێلی نوێی کۆتایی ٢٠٢٦.
           </p>
 
           <div class="download-actions">
@@ -71,7 +72,7 @@
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span>داگرتن بۆ ویندۆز (<bdi dir="ltr">x64 .exe</bdi>)</span>
+              <span>ویندۆز (<bdi dir="ltr">x64 .exe</bdi>)</span>
             </a>
 
             <a
@@ -80,17 +81,25 @@
               href="https://github.com/sorooshmaddah/zirek-desktop/releases/download/v0.3.0-mac-beta/Zirek_0.3.0_universal.dmg"
               download="Zirek_0.3.0_universal.dmg"
             >
-              <span>داگرتن بۆ ماک (<bdi dir="ltr">macOS Beta · .dmg</bdi>)</span>
+              <span>ماک (<bdi dir="ltr">macOS Beta · .dmg</bdi>)</span>
+            </a>
+
+            <a
+              id="linux-download"
+              class="btn-secondary btn-lg"
+              href="#linux"
+            >
+              <span>لینۆکس (<bdi dir="ltr">Beta · .deb / .rpm / AppImage</bdi>)</span>
             </a>
           </div>
 
           <p id="platform-note" class="meta-note">
             دامەزرێنەری سووکی <bdi dir="ltr">Windows 10 / 11 (64-bit · 5.18 MB)</bdi> · بێ پێویستی بە
-            مۆڵەتی بەڕێوەبەر · <bdi dir="ltr">WebView2</bdi> بە خۆکاری دادەمەزرێت
+            مۆڵەتی بەڕێوەبەر · هەروەها بۆ <bdi dir="ltr">macOS</bdi> و <bdi dir="ltr">Linux</bdi> بەردەستە
           </p>
         </div>
 
-        <!-- Product Moment: Live Interactive Zirak FloatingPopup Preview -->
+        <!-- Product Moment: Live Interactive Zirek FloatingPopup Preview -->
         <div class="hero-visual" aria-label="پێشبینیی پەنجەرەی دەنگی زیرەک">
           <div class="preview-controls">
             <span class="preview-label">پێشبینیی ڕاستەقینەی پەنجەرەی دەنگ</span>
@@ -176,6 +185,89 @@
         </div>
       </section>
 
+      <!-- LINUX 3-TAB INSTALLER SECTION -->
+      <section class="section container" id="linux" aria-labelledby="linux-title">
+        <div class="section-head">
+          <h2 id="linux-title">داگرتن و دامەزراندن بۆ لینۆکس (<bdi dir="ltr">v0.4.0-linux-beta · x86_64</bdi>)</h2>
+          <p>
+            لەسەر <bdi dir="ltr">X11</bdi> و <bdi dir="ltr">Wayland</bdi> کار دەکات، بە پشکنینی <bdi dir="ltr">Docker</bdi> لەسەر <bdi dir="ltr">Ubuntu 24.04</bdi>، <bdi dir="ltr">Debian 12</bdi> و <bdi dir="ltr">Fedora 41</bdi> سەلمێنراوە.
+          </p>
+        </div>
+
+        <div class="card linux-card">
+          <div class="linux-top">
+            <div class="linux-tabs" role="tablist" aria-label="جۆری پاکێجی لینۆکس">
+              <button type="button" role="tab" aria-selected="true" data-linux-tab="deb">
+                <bdi dir="ltr">Ubuntu / Mint / Debian (.deb)</bdi>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-linux-tab="rpm">
+                <bdi dir="ltr">Fedora / RHEL (.rpm)</bdi>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-linux-tab="appimage">
+                هەموو دیسترۆیەک (<bdi dir="ltr">AppImage</bdi>)
+              </button>
+            </div>
+          </div>
+
+          <div class="linux-panel" data-linux-panel="deb">
+            <div class="download-actions">
+              <a
+                class="btn-primary btn-sm"
+                href="https://github.com/sorooshmaddah/zirek-desktop/releases/download/v0.4.0-linux-beta/Zirek_0.4.0_amd64.deb"
+                download="Zirek_0.4.0_amd64.deb"
+              >
+                داگرتنی <bdi dir="ltr">Zirek_0.4.0_amd64.deb (9.43 MB)</bdi>
+              </a>
+            </div>
+            <div class="cmd-row">
+              <pre class="code-box" dir="ltr"><code id="cmd-deb">sudo apt install ./Zirek_0.4.0_amd64.deb</code></pre>
+              <button type="button" class="btn-secondary btn-sm" data-copy-target="cmd-deb">کۆپی</button>
+            </div>
+          </div>
+
+          <div class="linux-panel" data-linux-panel="rpm" hidden>
+            <div class="download-actions">
+              <a
+                class="btn-primary btn-sm"
+                href="https://github.com/sorooshmaddah/zirek-desktop/releases/download/v0.4.0-linux-beta/Zirek-0.4.0-1.x86_64.rpm"
+                download="Zirek-0.4.0-1.x86_64.rpm"
+              >
+                داگرتنی <bdi dir="ltr">Zirek-0.4.0-1.x86_64.rpm (9.43 MB)</bdi>
+              </a>
+            </div>
+            <div class="cmd-row">
+              <pre class="code-box" dir="ltr"><code id="cmd-rpm">sudo dnf install ./Zirek-0.4.0-1.x86_64.rpm</code></pre>
+              <button type="button" class="btn-secondary btn-sm" data-copy-target="cmd-rpm">کۆپی</button>
+            </div>
+          </div>
+
+          <div class="linux-panel" data-linux-panel="appimage" hidden>
+            <div class="download-actions">
+              <a
+                class="btn-primary btn-sm"
+                href="https://github.com/sorooshmaddah/zirek-desktop/releases/download/v0.4.0-linux-beta/Zirek_0.4.0_amd64.AppImage"
+                download="Zirek_0.4.0_amd64.AppImage"
+              >
+                داگرتنی <bdi dir="ltr">Zirek_0.4.0_amd64.AppImage (83.69 MB)</bdi>
+              </a>
+            </div>
+            <div class="cmd-row">
+              <pre class="code-box" dir="ltr"><code id="cmd-appimage">chmod +x Zirek_0.4.0_amd64.AppImage &amp;&amp; ./Zirek_0.4.0_amd64.AppImage</code></pre>
+              <button type="button" class="btn-secondary btn-sm" data-copy-target="cmd-appimage">کۆپی</button>
+            </div>
+          </div>
+
+          <p class="linux-note">
+            <strong>تێبینیی <bdi dir="ltr">Wayland</bdi> (<bdi dir="ltr">Ubuntu 24.04 / Fedora</bdi>):</strong>
+            ئەگەر کورتبڕی گشتی خۆکارانە کاری نەکرد، لە ڕێکخستنی کیبۆردی سیستەم فەرمانی
+            <bdi class="font-mono-ltr" dir="ltr">zirak-desktop --toggle-dictation</bdi> یان
+            <bdi class="font-mono-ltr" dir="ltr">zirak-desktop --fix-selection</bdi>
+            وەک کورتبڕی تایبەت زیاد بکە. بۆ پاشەکەوتکردنی کلیلی <bdi dir="ltr">API</bdi> پێویستە
+            <bdi class="font-mono-ltr" dir="ltr">gnome-keyring</bdi> یان <bdi dir="ltr">KWallet</bdi> چالاک بێت.
+          </p>
+        </div>
+      </section>
+
       <!-- 3-STEP SETUP -->
       <section class="section container" id="setup" aria-labelledby="setup-title">
         <div class="section-head">
@@ -188,10 +280,8 @@
             <span class="step-num font-mono-ltr" dir="ltr">01</span>
             <h3>فایلی دامەزرێنەر بکەرەوە</h3>
             <p>
-              فایلی <bdi class="font-mono-ltr" dir="ltr">Zirek_0.3.0_x64-setup.exe</bdi> بکەرەوە.
-              ئەگەر ویندۆز پەیامی <bdi dir="ltr">SmartScreen</bdi> پیشان بدات، کرتە لە
-              <bdi dir="ltr">More info</bdi> و پاشان <bdi dir="ltr">Run anyway</bdi> بکە تا
-              دامەزراندن تەواو دەبێت.
+              فایلی <bdi class="font-mono-ltr" dir="ltr">Zirek_0.3.0_x64-setup.exe</bdi> (ویندۆز)،
+              <bdi class="font-mono-ltr" dir="ltr">.dmg</bdi> (مەک)، یان پاکێجی لینۆکسەکەت دابگرە و دایمەزرێنە.
             </p>
           </li>
 
@@ -200,8 +290,7 @@
             <h3>کلیلی خۆڕایی گووگڵ ببەستەرەوە</h3>
             <p>
               لە پەنجەرەی دەستپێکدا کلیلی <bdi dir="ltr">Google AI Studio</bdi> دابنێ. زیرەک
-              کلیلەکە ڕاستەوخۆ لە خەزێنەی سیستەمی ویندۆزدا دەپارێزێت و دەتوانیت بەستەری
-              پڕۆکسیی تایبەتی خۆشت زیاد بکەیت.
+              کلیلەکە ڕاستەوخۆ لە خەزێنەی پارێزراوی سیستەمەکەتدا (<bdi dir="ltr">Credential Manager / Keychain / Secret Service</bdi>) دەپارێزێت.
             </p>
           </li>
 
@@ -228,9 +317,8 @@
           <article class="card">
             <h3>خەزێنەی کلیل و مێژووی کۆدکراو</h3>
             <p>
-              کلیلی <bdi dir="ltr">API</bdi> لە <bdi dir="ltr">Windows Credential Manager</bdi>
-              هەڵدەگیرێت و مێژووی نووسینەکان بە <bdi dir="ltr">SQLCipher</bdi> کۆد دەکرێن. هیچ
-              فایلێکی دەنگی دوای تەواوبوون پاشەکەوت ناکرێت.
+              کلیلی <bdi dir="ltr">API</bdi> لە خەزێنەی ڕەسەنی سیستەم هەڵدەگیرێت و مێژووی نووسینەکان بە
+              <bdi dir="ltr">SQLCipher</bdi> کۆد دەکرێن. هیچ فایلێکی دەنگی دوای تەواوبوون پاشەکەوت ناکرێت.
             </p>
           </article>
 
@@ -259,10 +347,10 @@
             <div>
               <h2 id="verify-title">پشکنینی دروستیی فایل (<bdi dir="ltr">SHA-256</bdi>) و مەرجەکان</h2>
               <p class="meta-note">
-                پێش کردنەوەی فایلەکە دەتوانیت هاشەکەی لە <bdi dir="ltr">PowerShell</bdi> بپشکنیت.
+                پێش کردنەوەی هەر فایلێک دەتوانیت هاشەکەی بپشکنیت.
               </p>
             </div>
-            <button id="copy-hash-cmd" type="button" class="btn-secondary btn-sm">
+            <button id="copy-hash-cmd" type="button" class="btn-secondary btn-sm" data-copy-target="hash-cmd">
               کۆپیکردنی فەرمان
             </button>
           </div>
@@ -271,28 +359,28 @@
 
           <dl class="reqs-list">
             <div class="req-row">
-              <dt><bdi dir="ltr">SHA-256 (x64-setup.exe)</bdi></dt>
+              <dt><bdi dir="ltr">Windows x64 (.exe · v0.3.0 · 5.18 MB)</bdi></dt>
               <dd class="font-mono-ltr"><bdi dir="ltr">447A203C6F6DCDF505FC74C80BE99F20283CBE356F8858D60E624D0FE926AD56</bdi></dd>
             </div>
             <div class="req-row">
-              <dt>سیستەم</dt>
-              <dd><bdi dir="ltr">Windows 10 (1809+)</bdi> یان <bdi dir="ltr">Windows 11 (64-bit)</bdi></dd>
-            </div>
-            <div class="req-row">
-              <dt>قەبارەی دامەزرێنەر</dt>
-              <dd><bdi dir="ltr">5.18 MB</bdi></dd>
-            </div>
-            <div class="req-row">
-              <dt>پێداویستی</dt>
-              <dd>مایکرۆفۆن و کلیلی خۆڕایی <bdi dir="ltr">Google AI Studio</bdi> (تەمەن <bdi dir="ltr">18+</bdi>)</dd>
-            </div>
-            <div class="req-row">
-              <dt><bdi dir="ltr">SHA-256 (macOS Universal .dmg)</bdi></dt>
+              <dt><bdi dir="ltr">macOS Universal (.dmg · v0.3.0 · 13.46 MB)</bdi></dt>
               <dd class="font-mono-ltr"><bdi dir="ltr">49C5C754026ECDFECE0DF216729CE568D7FE2DEFB5E5164B36BE476D08851FA4</bdi></dd>
             </div>
             <div class="req-row">
-              <dt>وەشانی <bdi dir="ltr">macOS (Beta)</bdi></dt>
-              <dd><bdi dir="ltr">macOS 12+ (Apple Silicon &amp; Intel · 13.46 MB)</bdi> · دوای گواستنەوە بۆ <bdi dir="ltr">Applications</bdi> لە <bdi dir="ltr">Terminal</bdi> فەرمانی <bdi class="font-mono-ltr" dir="ltr">xattr -cr /Applications/Zirek.app</bdi> جێبەجێ بکە</dd>
+              <dt><bdi dir="ltr">Linux DEB (amd64 · v0.4.0-beta · 9.43 MB)</bdi></dt>
+              <dd class="font-mono-ltr"><bdi dir="ltr">50A3ED0C02061CD0AB74875DE6687BF778A8EC9AEA8381305F589E60BD19CA36</bdi></dd>
+            </div>
+            <div class="req-row">
+              <dt><bdi dir="ltr">Linux RPM (x86_64 · v0.4.0-beta · 9.43 MB)</bdi></dt>
+              <dd class="font-mono-ltr"><bdi dir="ltr">0ED93AC218A99E073E5D3AB611406FBA4B6B93FAEDC2E6B243C1C40142F2EC5C</bdi></dd>
+            </div>
+            <div class="req-row">
+              <dt><bdi dir="ltr">Linux AppImage (amd64 · v0.4.0-beta · 83.69 MB)</bdi></dt>
+              <dd class="font-mono-ltr"><bdi dir="ltr">3CC05A6A85BB0FD08053268C116C46A99754CDF3441124628A59E7EAF349E30C</bdi></dd>
+            </div>
+            <div class="req-row">
+              <dt>پێداویستیی گشتی</dt>
+              <dd>مایکرۆفۆن و کلیلی خۆڕایی <bdi dir="ltr">Google AI Studio</bdi> (تەمەن <bdi dir="ltr">18+</bdi>)</dd>
             </div>
           </dl>
         </div>
@@ -301,7 +389,7 @@
 
     <footer class="footer container">
       <span>زیرەک · نووسینی کوردی بە دەنگ، ڕێنووس و ئەندازیاری پرۆمپت</span>
-      <span class="font-mono-ltr" dir="ltr">zirek.live · v0.3.0</span>
+      <span class="font-mono-ltr" dir="ltr">zirek.live · Windows · macOS · Linux</span>
     </footer>
   </body>
 </html>

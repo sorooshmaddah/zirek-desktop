@@ -699,6 +699,77 @@ kbd {
   border-top: 1px solid var(--border-hairline);
 }
 
+/* Linux 3-tab install card */
+.linux-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.linux-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.linux-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-panel);
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.linux-tabs button {
+  height: 30px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.linux-tabs button[aria-selected="true"] {
+  background-color: var(--bg-raised);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.linux-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.linux-panel[hidden] {
+  display: none;
+}
+
+.cmd-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cmd-row .code-box {
+  flex: 1 1 280px;
+}
+
+.linux-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
 .req-row {
   display: flex;
   align-items: center;

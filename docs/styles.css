@@ -129,6 +129,11 @@ a {
   text-decoration: none;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 button,
 a {
   font-family: inherit;
@@ -296,14 +301,16 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 28px;
-  padding-inline: 12px;
+  min-height: 28px;
+  padding: 4px 12px;
   border-radius: 999px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
   font-size: 13px;
   color: var(--text-secondary);
   margin-block-end: 16px;
+  max-width: 100%;
+  flex-wrap: wrap;
 }
 
 .status-dot {
@@ -787,6 +794,7 @@ kbd {
   padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   flex: 1;
 }
 
@@ -862,22 +870,32 @@ kbd {
 
 .lightbox-top {
   border-bottom: 1px solid var(--border-hairline);
+  flex-wrap: nowrap;
 }
 
 .lightbox-meta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .lightbox-top .step-num {
   margin: 0;
+  flex-shrink: 0;
 }
 
 .lightbox-group-title {
   font-size: 13px;
   color: var(--text-secondary);
   font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lightbox-top > button {
+  flex-shrink: 0;
 }
 
 .lightbox-img {
@@ -1039,6 +1057,41 @@ kbd {
 }
 
 @media (max-width: 600px) {
+  .topbar-inner {
+    min-height: 54px;
+    gap: 10px;
+  }
+
+  .version-tag {
+    display: none;
+  }
+
+  .topnav {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .guide-step-body {
+    padding: 14px 16px 16px;
+  }
+
+  .lightbox {
+    max-width: calc(100vw - 20px);
+  }
+
+  .lightbox-img {
+    max-height: 54vh;
+  }
+
+  .lightbox-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lightbox-nav {
+    justify-content: space-between;
+  }
+
   .req-row {
     flex-direction: column;
     align-items: flex-start;

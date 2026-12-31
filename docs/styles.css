@@ -603,6 +603,11 @@ kbd {
 /* Sections */
 .section {
   padding-block: 32px;
+  scroll-margin-top: 72px;
+}
+
+.hero {
+  scroll-margin-top: 72px;
 }
 
 .section-head {
@@ -697,6 +702,208 @@ kbd {
 .reqs-list {
   margin: 0;
   border-top: 1px solid var(--border-hairline);
+}
+
+/* Visual Step GIF Guides (Google AI Studio + macOS) */
+.guide-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.guide-head > a {
+  height: auto;
+  min-height: 34px;
+  padding-block: 6px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.guide-steps-grid {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.guide-step-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-shot-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: #090e1c;
+  cursor: zoom-in;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.guide-shot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms var(--ease-out);
+}
+
+.guide-shot-btn:hover .guide-shot-img,
+.guide-shot-btn:focus-visible .guide-shot-img {
+  transform: scale(1.025);
+}
+
+.guide-zoom-pill {
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-start: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: rgba(12, 14, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F2F2F2;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.9;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.guide-shot-btn:hover .guide-zoom-pill {
+  opacity: 1;
+}
+
+.guide-step-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.inline-link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.macos-footnote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.macos-once-note {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.macos-terminal-alt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.macos-alt-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Lightbox dialog for visual GIF guides */
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(1040px, calc(100vw - 32px));
+  width: 100%;
+  color: var(--text-primary);
+  margin: auto;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-frame {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-top,
+.lightbox-bottom {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lightbox-top {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.lightbox-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lightbox-top .step-num {
+  margin: 0;
+}
+
+.lightbox-group-title {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.lightbox-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+  background-color: #090e1c;
+}
+
+.lightbox-bottom {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.lightbox-caption {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  max-width: 72ch;
+}
+
+.lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Linux 3-tab install card */
@@ -821,7 +1028,8 @@ kbd {
   }
 
   .steps-grid,
-  .facts-grid {
+  .facts-grid,
+  .guide-steps-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

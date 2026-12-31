@@ -88,7 +88,7 @@
     macBtn?.classList.replace('btn-secondary', 'btn-primary');
     if (platformNote) {
       platformNote.textContent =
-        'وەشانی تاقیکاریی macOS (Universal بۆ Apple Silicon و Intel · 13.46 MB) ئامادەیە؛ دوای دانان لە Applications لە Terminal فەرمانی xattr -cr /Applications/Zirek.app جێبەجێ بکە.';
+        'وەشانی تاقیکاریی macOS (Universal بۆ Apple Silicon و Intel · 13.46 MB) ئامادەیە؛ ڕێنمایی وێنەیی هەنگاو بە هەنگاوی دامەزراندن لە خوارەوە ببینە.';
     }
   } else if (platformNote && !/Windows/i.test(ua)) {
     platformNote.textContent =
@@ -112,5 +112,110 @@
         // Clipboard unavailable in restricted contexts
       }
     });
+  });
+
+  const lightbox = document.getElementById('guide-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxGroupTitle = document.getElementById('lightbox-group-title');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+  const lightboxTriggers = document.querySelectorAll('[data-lightbox-group]');
+
+  const guideGroups = {
+    aistudio: {
+      title: 'وەرگرتنی کلیلی Google AI Studio API',
+      slides: [
+        {
+          src: './images/aistudio-step-1.gif',
+          alt: 'کردنەوەی Google AI Studio و کلیککردن لە ئایکۆنی Get API key لە گۆشەی چەپی خوارەوە',
+          caption:
+            'هەنگاوی ١: بڕۆ ناو ماڵپەڕی aistudio.google.com و بە هەژماری گووگڵەکەت بچۆ ژوورەوە. لە گۆشەی چەپی خوارەوە کلیک لە ئایکۆنی کلیلەکە (Get API key) بکە تا پەڕەی API Keys بکرێتەوە.',
+        },
+        {
+          src: './images/aistudio-step-2.gif',
+          alt: 'کلیککردن لە Create API key و هەڵبژاردنی Create project بۆ دروستکردنی پرۆژەی نوێ',
+          caption:
+            'هەنگاوی ٢: لە سەرەوەی لای ڕاست کلیک لە Create API key بکە و لە لیستی پرۆژەکاندا + Create project هەڵبژێرە. ناوێک بۆ پرۆژەکە بنووسە و کلیک لە Create project بکە.',
+        },
+        {
+          src: './images/aistudio-step-3.gif',
+          alt: 'دروستکردنی کلیلی API و کلیککردن لە دوگمەی Copy key لە پەنجەرەی API key details',
+          caption:
+            'هەنگاوی ٣: دوای دروستبوونی پرۆژەکە، ناوێک بۆ کلیلەکە بنووسە و کلیک لە Create key بکە. پاشان لە پەنجەرەی زانیاریی کلیلەکەدا کلیک لە Copy key بکە و ڕاستەوخۆ لەناو زیرەکدا دایبنێ.',
+        },
+      ],
+    },
+    macos: {
+      title: 'دامەزراندنی زیرەک لەسەر macOS',
+      slides: [
+        {
+          src: './images/macos-step-1.gif',
+          alt: 'جووڵەی گواستنەوەی ئایکۆنی Zirek بۆ ناو فۆڵدەری Applications لە macOS',
+          caption:
+            'هەنگاوی ١: فایلی .dmg بکەرەوە و ئایکۆنی Zirek ڕاکێشە ناو فۆڵدەری Applications. دڵنیابە کۆپی دەبێتە ناو فۆڵدەرەکە پێش ئەوەی ئەپەکە بکەیتەوە.',
+        },
+        {
+          src: './images/macos-step-2.gif',
+          alt: 'کردنەوەی Zirek و دەرکەوتنی پەیامی Zirek Not Opened لە macOS و کلیککردن لە Done',
+          caption:
+            'هەنگاوی ٢: لەناو فۆڵدەری Applications ئەپی Zirek بکەرەوە؛ کاتێک پەیامی "Zirek" Not Opened دەرکەوت، تەنها کلیک لە دوگمەی Done بکە تا پەیامەکە دابخرێت.',
+        },
+        {
+          src: './images/macos-step-3.gif',
+          alt: 'چوونە ناو Privacy & Security لە System Settingsـی macOS و کلیککردن لە Open Anyway لە تەنیشت Zirek',
+          caption:
+            'هەنگاوی ٣: بڕۆ System Settings → Privacy & Security و بڕۆ خوارەوە بۆ بەشی Security. لە تەنیشت ناوی Zirek کلیک لە Open Anyway بکە و پاسۆردی ماکەکەت بنووسە (تەنها بۆ یەکەم جارە).',
+        },
+      ],
+    },
+  };
+
+  let activeGroup = 'aistudio';
+  let activeSlide = 0;
+
+  const renderSlide = (groupKey, idx) => {
+    const group = guideGroups[groupKey] || guideGroups.aistudio;
+    activeGroup = groupKey in guideGroups ? groupKey : 'aistudio';
+    activeSlide = (idx + group.slides.length) % group.slides.length;
+    const slide = group.slides[activeSlide];
+    if (lightboxImg) {
+      lightboxImg.src = slide.src;
+      lightboxImg.alt = slide.alt;
+    }
+    if (lightboxCaption) lightboxCaption.textContent = slide.caption;
+    if (lightboxGroupTitle) lightboxGroupTitle.textContent = group.title;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `0${activeSlide + 1} / 0${group.slides.length}`;
+    }
+  };
+
+  lightboxTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const groupKey = trigger.getAttribute('data-lightbox-group') || 'aistudio';
+      const idx = Number(trigger.getAttribute('data-lightbox-index')) || 0;
+      renderSlide(groupKey, idx);
+      if (lightbox && typeof lightbox.showModal === 'function') {
+        lightbox.showModal();
+      }
+    });
+  });
+
+  lightboxClose?.addEventListener('click', () => lightbox?.close());
+  lightboxPrev?.addEventListener('click', () => renderSlide(activeGroup, activeSlide - 1));
+  lightboxNext?.addEventListener('click', () => renderSlide(activeGroup, activeSlide + 1));
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+
+  lightbox?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      renderSlide(activeGroup, activeSlide - 1);
+    } else if (e.key === 'ArrowLeft') {
+      renderSlide(activeGroup, activeSlide + 1);
+    }
   });
 })();

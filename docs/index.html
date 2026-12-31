@@ -26,6 +26,8 @@
         </a>
 
         <nav class="topnav" aria-label="بەستەرەکانی سەرەوە">
+          <a href="#api-key">کلیلی <bdi dir="ltr">API</bdi></a>
+          <a href="#macos">ماک</a>
           <a href="#linux">لینۆکس</a>
           <a href="#setup">ڕێنمایی دامەزراندن</a>
           <a href="#security">تایبەتمەندی</a>
@@ -185,6 +187,253 @@
         </div>
       </section>
 
+      <!-- GOOGLE AI STUDIO API KEY VISUAL GIF GUIDE -->
+      <section class="section container" id="api-key" aria-labelledby="apikey-title">
+        <div class="section-head guide-head">
+          <div>
+            <h2 id="apikey-title">
+              چۆنیەتیی وەرگرتنی کلیلی خۆڕایی <bdi dir="ltr">Google AI Studio API</bdi>
+            </h2>
+            <p>
+              بۆ کارپێکردنی زیرەک لەسەر ویندۆز، ماک و لینۆکس، بەم ٣ هەنگاوە سادەیە کلیلی خۆڕایی
+              <bdi dir="ltr">Gemini API</bdi> دروست بکە:
+            </p>
+          </div>
+          <a
+            class="btn-secondary btn-sm"
+            href="https://aistudio.google.com/api-keys"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            کردنەوەی <bdi dir="ltr">aistudio.google.com</bdi>
+          </a>
+        </div>
+
+        <ol class="guide-steps-grid">
+          <li class="card guide-step-card">
+            <button
+              type="button"
+              class="guide-shot-btn"
+              data-lightbox-group="aistudio"
+              data-lightbox-index="0"
+              aria-label="گەورەکردنی فێرکاریی هەنگاوی ١: کردنەوەی بەشی API Keys لە Google AI Studio"
+            >
+              <img
+                src="./images/aistudio-step-1.gif"
+                alt="کردنەوەی Google AI Studio و کلیککردن لە ئایکۆنی Get API key لە گۆشەی چەپی خوارەوە"
+                width="960"
+                height="600"
+                loading="lazy"
+                class="guide-shot-img"
+              />
+              <span class="guide-zoom-pill" aria-hidden="true">گەورەکردن</span>
+            </button>
+            <div class="guide-step-body">
+              <span class="step-num font-mono-ltr" dir="ltr">01</span>
+              <h3>کردنەوەی بەشی <bdi dir="ltr">API Keys</bdi></h3>
+              <p>
+                بڕۆ ناو ماڵپەڕی <bdi class="font-mono-ltr" dir="ltr">aistudio.google.com</bdi> و بە
+                هەژماری گووگڵەکەت بچۆ ژوورەوە. لە گۆشەی چەپی خوارەوە کلیک لە ئایکۆنی کلیلەکە
+                (<bdi dir="ltr">Get API key</bdi>) بکە تا پەڕەی <bdi dir="ltr">API Keys</bdi> بکرێتەوە.
+              </p>
+            </div>
+          </li>
+
+          <li class="card guide-step-card">
+            <button
+              type="button"
+              class="guide-shot-btn"
+              data-lightbox-group="aistudio"
+              data-lightbox-index="1"
+              aria-label="گەورەکردنی فێرکاریی هەنگاوی ٢: دروستکردنی پرۆژەی نوێ لە Google AI Studio"
+            >
+              <img
+                src="./images/aistudio-step-2.gif"
+                alt="کلیککردن لە Create API key و هەڵبژاردنی Create project بۆ دروستکردنی پرۆژەی نوێ"
+                width="960"
+                height="600"
+                loading="lazy"
+                class="guide-shot-img"
+              />
+              <span class="guide-zoom-pill" aria-hidden="true">گەورەکردن</span>
+            </button>
+            <div class="guide-step-body">
+              <span class="step-num font-mono-ltr" dir="ltr">02</span>
+              <h3>دروستکردنی پرۆژەی نوێ</h3>
+              <p>
+                لە سەرەوەی لای ڕاست کلیک لە <bdi dir="ltr">Create API key</bdi> بکە و لە لیستی
+                پرۆژەکاندا <bdi class="font-mono-ltr" dir="ltr">+ Create project</bdi> هەڵبژێرە.
+                ناوێک بۆ پرۆژەکە بنووسە (بۆ نموونە <bdi class="font-mono-ltr" dir="ltr">Zirek Project</bdi>) و کلیک لە <bdi dir="ltr">Create project</bdi> بکە.
+              </p>
+            </div>
+          </li>
+
+          <li class="card guide-step-card">
+            <button
+              type="button"
+              class="guide-shot-btn"
+              data-lightbox-group="aistudio"
+              data-lightbox-index="2"
+              aria-label="گەورەکردنی فێرکاریی هەنگاوی ٣: دروستکردن و کۆپیکردنی کلیلی API"
+            >
+              <img
+                src="./images/aistudio-step-3.gif"
+                alt="دروستکردنی کلیلی API و کلیککردن لە دوگمەی Copy key لە پەنجەرەی API key details"
+                width="960"
+                height="600"
+                loading="lazy"
+                class="guide-shot-img"
+              />
+              <span class="guide-zoom-pill" aria-hidden="true">گەورەکردن</span>
+            </button>
+            <div class="guide-step-body">
+              <span class="step-num font-mono-ltr" dir="ltr">03</span>
+              <h3>دروستکردن و کۆپیکردنی کلیلەکە</h3>
+              <p>
+                دوای دروستبوونی پرۆژەکە، ناوێک بۆ کلیلەکە بنووسە و کلیک لە <bdi dir="ltr">Create key</bdi> بکە.
+                پاشان لە پەنجەرەی زانیاریی کلیلەکەدا کلیک لە <bdi dir="ltr">Copy key</bdi> بکە و ڕاستەوخۆ لەناو زیرەکدا دایبنێ.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- MACOS VISUAL INSTALL GUIDE SECTION -->
+      <section class="section container" id="macos" aria-labelledby="macos-title">
+        <div class="section-head guide-head">
+          <div>
+            <h2 id="macos-title">
+              ڕێنمایی دامەزراندن بۆ ماک (<bdi dir="ltr">macOS · v0.3.0 Universal</bdi>)
+            </h2>
+            <p>
+              لە کاتی کردنەوەی <bdi dir="ltr">Zirek</bdi> لەسەر <bdi dir="ltr">Mac</bdi> ئەگەر پەیامی
+              <bdi class="font-mono-ltr" dir="ltr">"Zirek" Not Opened</bdi> دەرکەوت، ئەم ٣ هەنگاوە
+              جێبەجێ بکە:
+            </p>
+          </div>
+          <a
+            class="btn-secondary btn-sm"
+            href="https://github.com/sorooshmaddah/zirek-desktop/releases/download/v0.3.0-mac-beta/Zirek_0.3.0_universal.dmg"
+            download="Zirek_0.3.0_universal.dmg"
+          >
+            داگرتنی <bdi dir="ltr">Zirek_0.3.0_universal.dmg (13.46 MB)</bdi>
+          </a>
+        </div>
+
+        <ol class="guide-steps-grid">
+          <li class="card guide-step-card">
+            <button
+              type="button"
+              class="guide-shot-btn"
+              data-lightbox-group="macos"
+              data-lightbox-index="0"
+              aria-label="گەورەکردنی فێرکاریی هەنگاوی ١: گواستنەوەی Zirek بۆ فۆڵدەری Applications"
+            >
+              <img
+                src="./images/macos-step-1.gif"
+                alt="جووڵەی گواستنەوەی ئایکۆنی Zirek بۆ ناو فۆڵدەری Applications لە macOS"
+                width="960"
+                height="600"
+                loading="lazy"
+                class="guide-shot-img"
+              />
+              <span class="guide-zoom-pill" aria-hidden="true">گەورەکردن</span>
+            </button>
+            <div class="guide-step-body">
+              <span class="step-num font-mono-ltr" dir="ltr">01</span>
+              <h3>ئەپەکە بخەرە ناو <bdi dir="ltr">Applications</bdi></h3>
+              <p>
+                فایلی <bdi class="font-mono-ltr" dir="ltr">.dmg</bdi> بکەرەوە و ئایکۆنی
+                <bdi dir="ltr">Zirek</bdi> ڕاکێشە ناو فۆڵدەری
+                <bdi class="font-mono-ltr" dir="ltr">Applications</bdi>. دڵنیابە کۆپی دەبێتە ناو
+                فۆڵدەرەکە پێش ئەوەی ئەپەکە بکەیتەوە.
+              </p>
+            </div>
+          </li>
+
+          <li class="card guide-step-card">
+            <button
+              type="button"
+              class="guide-shot-btn"
+              data-lightbox-group="macos"
+              data-lightbox-index="1"
+              aria-label="گەورەکردنی فێرکاریی هەنگاوی ٢: کلیککردن لە Done لە پەیامی Zirek Not Opened"
+            >
+              <img
+                src="./images/macos-step-2.gif"
+                alt="کردنەوەی Zirek و دەرکەوتنی پەیامی Zirek Not Opened لە macOS و کلیککردن لە Done"
+                width="960"
+                height="600"
+                loading="lazy"
+                class="guide-shot-img"
+              />
+              <span class="guide-zoom-pill" aria-hidden="true">گەورەکردن</span>
+            </button>
+            <div class="guide-step-body">
+              <span class="step-num font-mono-ltr" dir="ltr">02</span>
+              <h3>کلیک لە <bdi dir="ltr">Done</bdi> بکە</h3>
+              <p>
+                لەناو فۆڵدەری <bdi class="font-mono-ltr" dir="ltr">Applications</bdi> ئەپی
+                <bdi dir="ltr">Zirek</bdi> بکەرەوە؛ کاتێک پەیامی
+                <bdi class="font-mono-ltr" dir="ltr">"Zirek" Not Opened</bdi> دەرکەوت، تەنها کلیک لە
+                دوگمەی <kbd class="kbd" dir="ltr">Done</kbd> بکە تا پەیامەکە دابخرێت.
+              </p>
+            </div>
+          </li>
+
+          <li class="card guide-step-card">
+            <button
+              type="button"
+              class="guide-shot-btn"
+              data-lightbox-group="macos"
+              data-lightbox-index="2"
+              aria-label="گەورەکردنی فێرکاریی هەنگاوی ٣: کلیککردن لە Open Anyway لە System Settings"
+            >
+              <img
+                src="./images/macos-step-3.gif"
+                alt="چوونە ناو Privacy & Security لە System Settingsـی macOS و کلیککردن لە Open Anyway لە تەنیشت Zirek"
+                width="960"
+                height="600"
+                loading="lazy"
+                class="guide-shot-img"
+              />
+              <span class="guide-zoom-pill" aria-hidden="true">گەورەکردن</span>
+            </button>
+            <div class="guide-step-body">
+              <span class="step-num font-mono-ltr" dir="ltr">03</span>
+              <h3>کلیک لە <bdi dir="ltr">Open Anyway</bdi> بکە</h3>
+              <p>
+                بڕۆ <bdi class="font-mono-ltr" dir="ltr">System Settings → Privacy &amp; Security</bdi> و
+                بڕۆ خوارەوە بۆ بەشی <bdi dir="ltr">Security</bdi>. لە تەنیشت ناوی <bdi dir="ltr">Zirek</bdi>
+                کلیک لە <kbd class="kbd" dir="ltr">Open Anyway</kbd> بکە و پاسۆردی ماکەکەت بنووسە (تەنها بۆ یەکەم جارە).
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="card macos-footnote-card">
+          <p class="macos-once-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>
+              ئەمە تەنها بۆ یەکەم جارە؛ چونکە ئەپەکە لە دەرەوەی
+              <bdi dir="ltr">App Store</bdi> دادەبەزێنرێت. کلیک لە هەر فێرکارییەک بکە بۆ بینینی بە قەبارەی گەورە.
+            </span>
+          </p>
+
+          <div class="macos-terminal-alt">
+            <span class="macos-alt-label">
+              یان بە خێرایی لە <bdi dir="ltr">Terminal</bdi> (دوای دانان لە <bdi dir="ltr">Applications</bdi>):
+            </span>
+            <div class="cmd-row">
+              <pre class="code-box" dir="ltr"><code id="cmd-macos-xattr">xattr -cr /Applications/Zirek.app</code></pre>
+              <button type="button" class="btn-secondary btn-sm" data-copy-target="cmd-macos-xattr">
+                کۆپی
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- LINUX 3-TAB INSTALLER SECTION -->
       <section class="section container" id="linux" aria-labelledby="linux-title">
         <div class="section-head">
@@ -289,7 +538,8 @@
             <span class="step-num font-mono-ltr" dir="ltr">02</span>
             <h3>کلیلی خۆڕایی گووگڵ ببەستەرەوە</h3>
             <p>
-              لە پەنجەرەی دەستپێکدا کلیلی <bdi dir="ltr">Google AI Studio</bdi> دابنێ. زیرەک
+              لە پەنجەرەی دەستپێکدا کلیلی <bdi dir="ltr">Google AI Studio</bdi> دابنێ
+              (<a class="inline-link" href="#api-key">فێرکاریی وەرگرتنی کلیل ببینە</a>). زیرەک
               کلیلەکە ڕاستەوخۆ لە خەزێنەی پارێزراوی سیستەمەکەتدا (<bdi dir="ltr">Credential Manager / Keychain / Secret Service</bdi>) دەپارێزێت.
             </p>
           </li>
@@ -391,5 +641,32 @@
       <span>زیرەک · نووسینی کوردی بە دەنگ، ڕێنووس و ئەندازیاری پرۆمپت</span>
       <span class="font-mono-ltr" dir="ltr">zirek.live · Windows · macOS · Linux</span>
     </footer>
+
+    <dialog id="guide-lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-frame">
+        <div class="lightbox-top">
+          <div class="lightbox-meta">
+            <span id="lightbox-counter" class="step-num font-mono-ltr" dir="ltr">01 / 03</span>
+            <span id="lightbox-group-title" class="lightbox-group-title"></span>
+          </div>
+          <button
+            id="lightbox-close"
+            type="button"
+            class="btn-secondary btn-sm"
+            aria-label="داخستن"
+          >
+            داخستن
+          </button>
+        </div>
+        <img id="lightbox-img" class="lightbox-img" src="./images/aistudio-step-1.gif" alt="" />
+        <div class="lightbox-bottom">
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <div class="lightbox-nav">
+            <button id="lightbox-prev" type="button" class="btn-secondary btn-sm">پێشوو</button>
+            <button id="lightbox-next" type="button" class="btn-primary btn-sm">دواتر</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
